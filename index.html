@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Cheatsheet - Complete Reference Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        
+        .tag-group {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .tag-group h3 {
+            color: #764ba2;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        .description {
+            color: #555;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+        
+        .example {
+            background: #2d3436;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin-top: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        
+        .attributes {
+            background: #fff3cd;
+            padding: 12px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-size: 0.95em;
+        }
+        
+        .attributes strong {
+            color: #856404;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .note {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        
+        .warning {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        
+        .toc {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .toc h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .toc ul {
+            list-style: none;
+            columns: 2;
+        }
+        
+        .toc li {
+            margin: 8px 0;
+        }
+        
+        .toc a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .toc a:hover {
+            text-decoration: underline;
+        }
+        
+        footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 HTML Cheatsheet</h1>
+            <p>Complete Reference Guide for HTML Tags and Concepts</p>
+        </header>
+        
+        <div class="content">
+            <div class="toc">
+                <h3>📑 Table of Contents</h3>
+                <ul>
+                    <li><a href="#structure">Document Structure</a></li>
+                    <li><a href="#text">Text Formatting</a></li>
+                    <li><a href="#lists">Lists</a></li>
+                    <li><a href="#links">Links & Navigation</a></li>
+                    <li><a href="#media">Media & Images</a></li>
+                    <li><a href="#forms">Forms</a></li>
+                    <li><a href="#semantic">Semantic HTML</a></li>
+                    <li><a href="#attributes">Global Attributes</a></li>
+                </ul>
+            </div>
+            
+            <!-- STRUCTURE SECTION -->
+            <div class="section" id="structure">
+                <h2>1. Document Structure</h2>
+                
+                <div class="tag-group">
+                    <h3>&lt;html&gt;</h3>
+                    <p class="description">Root element that wraps all content. Defines the document as HTML.</p>
+                    <div class="example">&lt;html lang="en"&gt;
+    &lt;head&gt;...&lt;/head&gt;
+    &lt;body&gt;...&lt;/body&gt;
+&lt;/html&gt;</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;head&gt;</h3>
+                    <p class="description">Contains metadata, title, links to stylesheets, and scripts. Not displayed on the page.</p>
+                    <div class="example">&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Page Title&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;body&gt;</h3>
+                    <p class="description">Contains all visible page content - text, images, links, etc.</p>
+                    <div class="example">&lt;body&gt;
+    &lt;h1&gt;Welcome to My Website&lt;/h1&gt;
+    &lt;p&gt;This is the main content.&lt;/p&gt;
+&lt;/body&gt;</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;meta&gt;</h3>
+                    <p class="description">Provides metadata about the document (charset, viewport, keywords, etc.)</p>
+                    <div class="example">&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+&lt;meta name="description" content="Page description"&gt;
+&lt;meta name="keywords" content="html, css, tutorial"&gt;</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;title&gt;</h3>
+                    <p class="description">Defines the title shown in browser tab and search results.</p>
+                    <div class="example">&lt;title&gt;My Awesome Website&lt;/title&gt;</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;link&gt;</h3>
+                    <p class="description">Links external resources like CSS stylesheets.</p>
+                    <div class="example">&lt;link rel="stylesheet" href="styles.css"&gt;
+&lt;link rel="icon" href="favicon.ico"&gt;</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;script&gt;</h3>
+                    <p class="description">Embeds or references JavaScript code.</p>
+                    <div class="example">&lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+    console.log('Hello, World!');
+&lt;/script&gt;</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;style&gt;</h3>
+                    <p class="description">Defines CSS styles for the document.</p>
+                    <div class="example">&lt;style&gt;
+    h1 { color: blue; }
+    p { font-size: 16px; }
+&lt;/style&gt;</div>
+                </div>
+            </div>
+            
+            <!-- TEXT FORMATTING SECTION -->
+            <div class="section" id="text">
+                <h2>2. Text Formatting & Headings</h2>
+                
+                <div class="tag-group">
+                    <h3>&lt;h1&gt; to &lt;h6&gt;</h3>
+                    <p class="description">Heading tags. h1 is most important, h6 is least. Use for structure, not styling.</p>
+                    <div class="example">&lt;h1&gt;Main Heading&lt;/h1&gt;
+&lt;h2&gt;Subheading&lt;/h2&gt;
+&lt;h3&gt;Sub-subheading&lt;/h3&gt;</div>
+                    <div class="note">📌 Use only one &lt;h1&gt; per page for SEO best practices.</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;p&gt;</h3>
+                    <p class="description">Defines a paragraph. Automatically adds spacing before and after.</p>
+                    <div class="example">&lt;p&gt;This is a paragraph of text. 
+It contains information that readers need to know.&lt;/p&gt;</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;strong&gt;</h3>
+                    <p class="description">Indicates strong importance. Typically displayed as bold. Semantic meaning.</p>
+                    <div class="example">&lt;p&gt;This is &lt;strong&gt;very important&lt;/strong&gt; information.&lt;/p&gt;</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;em&gt;</h3>
+                    <p class="description">Emphasizes text. Typically displayed as italic. Semantic meaning.</p>
+                    <div class="example">&lt;p&gt;This is &lt;em&gt;emphasized&lt;/em&gt; content.&lt;/p&gt;</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;b&gt; and &lt;i&gt;</h3>
+                    <p class="description">Presentational: b (bold) and i (italic). No semantic meaning.</p>
+                    <div class="example">&lt;p&gt;&lt;b&gt;Bold text&lt;/b&gt; and &lt;i&gt;italic text&lt;/i&gt;&lt;/p&gt;</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;mark&gt;</h3>
+                    <p class="description">Highlights text with yellow background for importance.</p>
+                    <div class="example">&lt;p&gt;This is &lt;mark&gt;highlighted&lt;/mark&gt; text.&lt;/p&gt;</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;del&gt; and &lt;ins&gt;</h3>
+                    <p class="description">Show deleted and inserted text with strikethrough and underline.</p>
+                    <div class="example">&lt;p&gt;Price: &lt;del&gt;$100&lt;/del&gt; &lt;ins&gt;$50&lt;/ins&gt;&lt;/p&gt;</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;code&gt;</h3>
+                    <p class="description">Displays text as computer code with monospace font.</p>
+                    <div class="example">&lt;p&gt;Use &lt;code&gt;console.log()&lt;/code&gt; to print values.&lt;/p&gt;</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;pre&gt;</h3>
+                    <p class="description">Preformatted text - preserves spaces and line breaks.</p>
+                    <div class="example">&lt;pre&gt;
+    Line 1
+        Line 2 (indented)
+    Line 3
+&lt;/pre&gt;</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;blockquote&gt;</h3>
+                    <p class="description">Indicates a long quotation or citation.</p>
+                    <div class="example">&lt;blockquote cite="https://example.com"&gt;
+    &lt;p&gt;This is a famous quote from someone important.&lt;/p&gt;
+&lt;/blockquote&gt;</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;br&gt;</h3>
+                    <p class="description">Line break. Self-closing tag (no closing tag needed).</p>
+                    <div class="example">&lt;p&gt;Line 1&lt;br&gt;Line 2&lt;br&gt;Line 3&lt;/p&gt;</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;hr&gt;</h3>
+                    <p class="description">Horizontal rule/divider. Self-closing tag.</p>
+                    <div class="example">&lt;h2&gt;Section 1&lt;/h2&gt;
+&lt;hr&gt;
+&lt;h2&gt;Section 2&lt;/h2&gt;</div>
+                </div>
+            </div>
+            
+            <!-- LISTS SECTION -->
+            <div class="section" id="lists">
+                <h2>3. Lists</h2>
+                
+                <div class="tag-group">
+                    <h3>&lt;ul&gt; - Unordered List</h3>
+                    <p class="description">Creates a bulleted list. Use &lt;li&gt; for each item.</p>
+                    <div class="example">&lt;ul&gt;
+    &lt;li&gt;Item 1&lt;/li&gt;
+    &lt;li&gt;Item 2&lt;/li&gt;
+    &lt;li&gt;Item 3&lt;/li&gt;
+&lt;/ul&gt;</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;ol&gt; - Ordered List</h3>
+                    <p class="description">Creates a numbered list. Use &lt;li&gt; for each item.</p>
+                    <div class="example">&lt;ol&gt;
+    &lt;li&gt;First step&lt;/li&gt;
+    &lt;li&gt;Second step&lt;/li&gt;
+    &lt;li&gt;Third step&lt;/li&gt;
+&lt;/ol&gt;</div>
+                    <div class="attributes"><strong>type attribute:</strong> "1" (numbers), "a" (lowercase letters), "A" (uppercase), "i" (lowercase roman), "I" (uppercase roman)</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;li&gt;</h3>
+                    <p class="description">List item. Used within &lt;ul&gt;, &lt;ol&gt;, or &lt;menu&gt;.</p>
+                    <div class="example">&lt;li&gt;This is a list item&lt;/li&gt;</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;dl&gt;, &lt;dt&gt;, &lt;dd&gt;</h3>
+                    <p class="description">Definition list with terms and definitions.</p>
+                    <div class="example">&lt;dl&gt;
+    &lt;dt&gt;HTML&lt;/dt&gt;
+    &lt;dd&gt;HyperText Markup Language&lt;/dd&gt;
+    &lt;dt&gt;CSS&lt;/dt&gt;
+    &lt;dd&gt;Cascading Style Sheets&lt;/dd&gt;
+&lt;/dl&gt;</div>
+                </div>
+            </div>
+            
+            <!-- LINKS & NAVIGATION SECTION -->
+            <div class="section" id="links">
+                <h2>4. Links & Navigation</h2>
+                
+                <div class="tag-group">
+                    <h3>&lt;a&gt;</h3>
+                    <p class="description">Creates a hyperlink to other pages, files, or locations.</p>
+                    <div class="example">&lt;a href="https://example.com"&gt;Visit Example&lt;/a&gt;
+&lt;a href="page2.html"&gt;Next Page&lt;/a&gt;
+&lt;a href="#section"&gt;Jump to Section&lt;/a&gt;
+&lt;a href="mailto:email@example.com"&gt;Send Email&lt;/a&gt;
+&lt;a href="tel:+1234567890"&gt;Call Us&lt;/a&gt;</div>
+                    <div class="attributes"><strong>Common attributes:</strong> href, target (_blank, _self, _parent, _top), title, rel (nofollow, external)</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;nav&gt;</h3>
+                    <p class="description">Semantic tag for navigation sections. Helps screen readers and SEO.</p>
+                    <div class="example">&lt;nav&gt;
+    &lt;ul&gt;
+        &lt;li&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="/about"&gt;About&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="/contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/nav&gt;</div>
+                </div>
+            </div>
+            
+            <!-- MEDIA SECTION -->
+            <div class="section" id="media">
+                <h2>5. Media & Images</h2>
+                
+                <div class="tag-group">
+                    <h3>&lt;img&gt;</h3>
+                    <p class="description">Embeds an image. Self-closing tag. Always use alt text for accessibility.</p>
+                    <div class="example">&lt;img src="image.jpg" alt="Description of image" width="300" height="200"&gt;</div>
+                    <div class="attributes"><strong>Essential attributes:</strong> src (source), alt (description), width, height</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;picture&gt;</h3>
+                    <p class="description">Container for multiple image sources for responsive images.</p>
+                    <div class="example">&lt;picture&gt;
+    &lt;source media="(max-width: 600px)" srcset="small.jpg"&gt;
+    &lt;source media="(max-width: 1024px)" srcset="medium.jpg"&gt;
+    &lt;img src="large.jpg" alt="Image"&gt;
+&lt;/picture&gt;</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;figure&gt; and &lt;figcaption&gt;</h3>
+                    <p class="description">Groups images with captions. Semantic HTML.</p>
+                    <div class="example">&lt;figure&gt;
+    &lt;img src="diagram.jpg" alt="Process diagram"&gt;
+    &lt;figcaption&gt;Figure 1: The Process Flow&lt;/figcaption&gt;
+&lt;/figure&gt;</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;audio&gt;</h3>
+                    <p class="description">Embeds audio content with controls.</p>
+                    <div class="example">&lt;audio controls&gt;
+    &lt;source src="audio.mp3" type="audio/mpeg"&gt;
+    Your browser does not support the audio element.
+&lt;/audio&gt;</div>
+                    <div class="attributes"><strong>Attributes:</strong> controls, autoplay, loop, muted</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;video&gt;</h3>
+                    <p class="description">Embeds video content with controls.</p>
+                    <div class="example">&lt;video width="320" height="240" controls&gt;
+    &lt;source src="video.mp4" type="video/mp4"&gt;
+    Your browser does not support the video tag.
+&lt;/video&gt;</div>
+                    <div class="attributes"><strong>Attributes:</strong> controls, autoplay, loop, muted, width, height, poster</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;svg&gt;</h3>
+                    <p class="description">Scalable Vector Graphics. Used for drawing shapes and graphics.</p>
+                    <div class="example">&lt;svg width="100" height="100"&gt;
+    &lt;circle cx="50" cy="50" r="40" fill="blue"&gt;
+&lt;/svg&gt;</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;canvas&gt;</h3>
+                    <p class="description">Used with JavaScript for drawing graphics dynamically.</p>
+                    <div class="example">&lt;canvas id="myCanvas" width="200" height="100"&gt;&lt;/canvas&gt;
+&lt;script&gt;
+    var c = document.getElementById("myCanvas");
+    var ctx = c.getContext("2d");
+    ctx.fillRect(10, 10, 150, 80);
+&lt;/script&gt;</div>
+                </div>
+            </div>
+            
+            <!-- FORMS SECTION -->
+            <div class="section" id="forms">
+                <h2>6. Forms</h2>
+                
+                <div class="tag-group">
+                    <h3>&lt;form&gt;</h3>
+                    <p class="description">Container for form elements. Collects user input data.</p>
+                    <div class="example">&lt;form action="/submit" method="POST"&gt;
+    &lt;!-- form elements --&gt;
+&lt;/form&gt;</div>
+                    <div class="attributes"><strong>Attributes:</strong> action (submit destination), method (GET/POST), name, id</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;input&gt;</h3>
+                    <p class="description">Input field for various types of user data. Self-closing tag.</p>
+                    <div class="example">&lt;input type="text" name="username" placeholder="Enter username"&gt;
+&lt;input type="password" name="password"&gt;
+&lt;input type="email" name="email"&gt;
+&lt;input type="number" name="age"&gt;
+&lt;input type="checkbox" name="agree"&gt;
+&lt;input type="radio" name="choice"&gt;
+&lt;input type="file" name="upload"&gt;
+&lt;input type="date" name="birthdate"&gt;
+&lt;input type="submit" value="Submit"&gt;</div>
+                    <div class="attributes"><strong>Important types:</strong> text, password, email, number, checkbox, radio, file, date, time, color, search, url, tel</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;textarea&gt;</h3>
+                    <p class="description">Multi-line text input field.</p>
+                    <div class="example">&lt;textarea name="message" rows="5" cols="40" placeholder="Enter your message"&gt;&lt;/textarea&gt;</div>
+                    <div class="attributes"><strong>Attributes:</strong> rows, cols, placeholder, name, id</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;label&gt;</h3>
+                    <p class="description">Associates text with form inputs. Improves accessibility.</p>
+                    <div class="example">&lt;label for="username"&gt;Username:&lt;/label&gt;
+&lt;input type="text" id="username" name="username"&gt;</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;select&gt; and &lt;option&gt;</h3>
+                    <p class="description">Dropdown list with selectable options.</p>
+                    <div class="example">&lt;select name="country"&gt;
+    &lt;option value=""&gt;Select a country&lt;/option&gt;
+    &lt;option value="usa"&gt;United States&lt;/option&gt;
+    &lt;option value="uk"&gt;United Kingdom&lt;/option&gt;
+&lt;/select&gt;</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;button&gt;</h3>
+                    <p class="description">Clickable button. Can be used inside or outside forms.</p>
+                    <div class="example">&lt;button type="submit"&gt;Submit&lt;/button&gt;
+&lt;button type="reset"&gt;Clear&lt;/button&gt;
+&lt;button type="button"&gt;Click Me&lt;/button&gt;</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;fieldset&gt; and &lt;legend&gt;</h3>
+                    <p class="description">Groups related form elements with a legend/title.</p>
+                    <div class="example">&lt;fieldset&gt;
+    &lt;legend&gt;Personal Information&lt;/legend&gt;
+    &lt;label&gt;Name: &lt;input type="text"&gt;&lt;/label&gt;
+    &lt;label&gt;Email: &lt;input type="email"&gt;&lt;/label&gt;
+&lt;/fieldset&gt;</div>
+                </div>
+            </div>
+            
+            <!-- SEMANTIC HTML SECTION -->
+            <div class="section" id="semantic">
+                <h2>7. Semantic HTML</h2>
+                
+                <div class="tag-group">
+                    <h3>&lt;header&gt;</h3>
+                    <p class="description">Introductory content or group of navigation links.</p>
+                    <div class="example">&lt;header&gt;
+    &lt;h1&gt;My Website&lt;/h1&gt;
+    &lt;p&gt;Welcome to my site!&lt;/p&gt;
+&lt;/header&gt;</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;main&gt;</h3>
+                    <p class="description">Main content of the page. Only one per page.</p>
+                    <div class="example">&lt;main&gt;
+    &lt;article&gt;...&lt;/article&gt;
+&lt;/main&gt;</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;article&gt;</h3>
+                    <p class="description">Self-contained content like blog post or news article.</p>
+                    <div class="example">&lt;article&gt;
+    &lt;h2&gt;Article Title&lt;/h2&gt;
+    &lt;p&gt;Article content...&lt;/p&gt;
+&lt;/article&gt;</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;section&gt;</h3>
+                    <p class="description">Groups thematic content. Usually has a heading.</p>
+                    <div class="example">&lt;section&gt;
+    &lt;h2&gt;Services&lt;/h2&gt;
+    &lt;p&gt;We offer...&lt;/p&gt;
+&lt;/section&gt;</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;aside&gt;</h3>
+                    <p class="description">Sidebar content tangentially related to main content.</p>
+                    <div class="example">&lt;aside&gt;
+    &lt;h3&gt;Related Links&lt;/h3&gt;
+    &lt;ul&gt;...&lt;/ul&gt;
+&lt;/aside&gt;</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;footer&gt;</h3>
+                    <p class="description">Footer content: copyright, links, contact info.</p>
+                    <div class="example">&lt;footer&gt;
+    &lt;p&gt;&copy; 2024 My Company. All rights reserved.&lt;/p&gt;
+&lt;/footer&gt;</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;time&gt;</h3>
+                    <p class="description">Represents date/time. Machine-readable format.</p>
+                    <div class="example">&lt;p&gt;Published on &lt;time datetime="2024-01-15"&gt;January 15, 2024&lt;/time&gt;&lt;/p&gt;</div>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>&lt;address&gt;</h3>
+                    <p class="description">Contact information for author or organization.</p>
+                    <div class="example">&lt;address&gt;
+    &lt;p&gt;Email: contact@example.com&lt;/p&gt;
+    &lt;p&gt;Phone: +1-234-567-8900&lt;/p&gt;
+&lt;/address&gt;</div>
+                </div>
+            </div>
+            
+            <!-- ATTRIBUTES SECTION -->
+            <div class="section" id="attributes">
+                <h2>8. Global & Important Attributes</h2>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Attribute</th>
+                            <th>Description</th>
+                            <th>Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>id</strong></td>
+                            <td>Unique identifier for an element</td>
+                            <td>&lt;div id="header"&gt;</td>
+                        </tr>
+                        <tr>
+                            <td><strong>class</strong></td>
+                            <td>CSS class for styling (multiple allowed)</td>
+                            <td>&lt;p class="intro featured"&gt;</td>
+                        </tr>
+                        <tr>
+                            <td><strong>style</strong></td>
+                            <td>Inline CSS styles</td>
+                            <td>&lt;h1 style="color: blue;"&gt;</td>
+                        </tr>
+                        <tr>
+                            <td><strong>title</strong></td>
+                            <td>Tooltip text on hover</td>
+                            <td>&lt;a title="Click here"&gt;</td>
+                        </tr>
+                        <tr>
+                            <td><strong>data-*</strong></td>
+                            <td>Custom data attributes for JavaScript</td>
+                            <td>&lt;div data-id="123"&gt;</td>
+                        </tr>
+                        <tr>
+                            <td><strong>lang</strong></td>
+                            <td>Specifies the language</td>
+                            <td>&lt;html lang="en"&gt;</td>
+                        </tr>
+                        <tr>
+                            <td><strong>dir</strong></td>
+                            <td>Text direction (ltr or rtl)</td>
+                            <td>&lt;p dir="rtl"&gt;</td>
+                        </tr>
+                        <tr>
+                            <td><strong>disabled</strong></td>
+                            <td>Disables form elements</td>
+                            <td>&lt;input disabled&gt;</td>
+                        </tr>
+                        <tr>
+                            <td><strong>readonly</strong></td>
+                            <td>Form element is read-only</td>
+                            <td>&lt;input readonly&gt;</td>
+                        </tr>
+                        <tr>
+                            <td><strong>required</strong></td>
+                            <td>Form field must be filled</td>
+                            <td>&lt;input required&gt;</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="note">📌 <strong>Accessibility Attributes:</strong> aria-label, aria-describedby, role, aria-hidden - Help screen readers and people with disabilities</div>
+            </div>
+            
+            <!-- BONUS SECTION -->
+            <div class="section">
+                <h2>📌 HTML Best Practices</h2>
+                
+                <div class="tag-group">
+                    <h3>✅ Do's</h3>
+                    <ul style="padding-left: 20px;">
+                        <li>Use semantic HTML tags (header, nav, main, article, footer)</li>
+                        <li>Always include alt text for images</li>
+                        <li>Use proper heading hierarchy (h1 → h2 → h3)</li>
+                        <li>Validate your HTML code</li>
+                        <li>Use meaningful element names and IDs</li>
+                        <li>Use labels with form inputs</li>
+                        <li>Ensure good color contrast for accessibility</li>
+                        <li>Include meta viewport tag for mobile responsiveness</li>
+                    </ul>
+                </div>
+                
+                <div class="tag-group">
+                    <h3>❌ Don'ts</h3>
+                    <ul style="padding-left: 20px;">
+                        <li>Don't use tables for page layout</li>
+                        <li>Don't use &lt;div&gt; for everything (use semantic tags)</li>
+                        <li>Don't nest &lt;p&gt; tags inside each other</li>
+                        <li>Don't forget to close tags</li>
+                        <li>Don't use multiple &lt;h1&gt; tags per page</li>
+                        <li>Don't rely only on color to convey information</li>
+                        <li>Don't use autoplay for audio/video without user control</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>HTML Cheatsheet | Complete Reference Guide | Last Updated: 2024</p>
+            <p>Keep this guide handy for all your HTML projects!</p>
+        </footer>
+    </div>
+</body>
+</html>
